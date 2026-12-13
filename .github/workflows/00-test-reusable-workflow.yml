@@ -1,0 +1,51 @@
+name: ESLINT and TEST { workflow } => [PNPM] [NODE]
+run-name: RUN ESLINT AND TEST
+
+on:
+  workflow_call:
+    inputs:
+      test_one:
+        description: "Test input one"
+        type: string
+        required: true
+        default: "One default value"
+      test_two:
+        description: "Test input two"
+        type: string
+        required: true
+        default: "Tow default value"
+
+    secrets:
+      MY_SECRET:
+        description: "my secret"
+        required: true
+
+jobs:
+  eslint_and_tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v6
+
+      - name: Setup NODE
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      - name: Show versions
+        run: |
+          node --version
+          pnpm --version
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run ESLINT
+        run: pnpm run eslint
+
+      - name: Run TESTS
+        run: pnpm run test

@@ -28,5 +28,6 @@
     "titleBar.inactiveBackground": "#1b1d4199",
     "titleBar.inactiveForeground": "#e7e7e799"
   },
-  "peacock.color": "#1b1d41"
+  "peacock.color": "#1b1d41",
+  "chat.disableAIFeatures": true
 }
